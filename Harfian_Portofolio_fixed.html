@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<!-- saved from url=(0074)https://6b0cf2220322049b103a8c02-%2Dpeaceful-clafoutis-d4acfc.netlify.app/ -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=b8bfe0d6-ef33-4034-9870-4788414247a1
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harfian — Portofolio</title>
+<link href="./Harfian — Portofolio_files/css2" rel="stylesheet">
+<style>
+  /* ================= WARNA & PENGATURAN DASAR =================
+     Warna diambil dari desain Canva (biru royal + putih).
+     Ganti nilai di sini untuk mengubah warna seluruh halaman. */
+  :root {
+    --blue: #1d4fd8;
+    --blue-dark: #0d2c8f;
+    --blue-soft: #eaf0ff;
+    --text: #14213d;
+    --muted: #5b6785;
+    --white: #ffffff;
+    --line: #d9e2fb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+
+  /* ================= SISTEM 2 BAHASA =================
+     Teks Indonesia = class "id", teks Inggris = class "en".
+     Tombol bahasa menambah/menghapus class "lang-en" di <body>. */
+  .en { display: none !important; }
+  body.lang-en .en { display: revert !important; }
+  body.lang-en .id { display: none !important; }
+
+  /* ================= NAVIGASI ================= */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .logo { font-weight: 900; color: var(--blue); font-size: 1.2rem; letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 20px; }
+  .nav-links a { text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+  .nav-links a:hover { color: var(--blue); }
+  .lang-btn {
+    border: 2px solid var(--blue); background: var(--white); color: var(--blue);
+    padding: 5px 14px; border-radius: 999px; font-weight: 700; cursor: pointer;
+    font-family: inherit; font-size: 0.82rem;
+  }
+  .lang-btn:hover { background: var(--blue); color: var(--white); }
+
+  /* ================= HERO ("PORTFOLIO" BESAR) ================= */
+  .hero {
+    background: var(--blue); color: var(--white);
+    padding: 50px 20px 0; position: relative; overflow: hidden;
+  }
+  .hero::after { /* lingkaran dekorasi */
+    content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+    background: rgba(255,255,255,0.07); right: -120px; top: -120px;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: center;
+  }
+  .big-word {
+    font-weight: 900; line-height: 0.85; letter-spacing: -3px;
+    font-size: clamp(4rem, 13vw, 9rem);
+  }
+  .big-word span {
+    display: block;
+    background: linear-gradient(90deg, #ffffff 0%, #c9d8ff 55%, #8fb0f5 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .big-word span:last-child { background: linear-gradient(90deg, #8fb0f5 0%, #c9d8ff 45%, #ffffff 100%);
+    -webkit-background-clip: text; background-clip: text; }
+  .big-word span:last-child { padding-left: 0.6em; }
+  .year { font-weight: 700; opacity: 0.8; margin-bottom: 10px; }
+  .hero-name { font-size: 1.5rem; font-weight: 800; margin-top: 24px; }
+  .hero-role { opacity: 0.85; }
+  .hero-contacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .hero-contacts a, .hero-contacts span {
+    font-size: 0.8rem; background: rgba(255,255,255,0.15);
+    padding: 6px 12px; border-radius: 999px; text-decoration: none;
+  }
+  .hero-contacts a:hover { background: var(--white); color: var(--blue); }
+
+  /* Foto profil */
+  .photo {
+    width: 100%; max-width: 320px; aspect-ratio: 3/4; margin: 0 auto;
+    border-radius: 30px; background: rgba(255,255,255,0.15);
+    border: 3px dashed rgba(255,255,255,0.5);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: 0.85rem; padding: 20px; overflow: hidden;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  /* Foto tanpa latar & tanpa bingkai: bagian bawahnya memudar ke biru.
+     Foto lebar (4 pose) dibentangkan selebar hero di bawah teks,
+     menempel di tepi bawah area biru. */
+  .photo.has-img {
+    grid-column: 1 / -1;
+    padding: 0; border: none; border-radius: 0; background: none; overflow: visible;
+    max-width: 100%; width: 100%; aspect-ratio: 1850/939; align-items: flex-end;
+    margin-top: 10px;
+    filter: drop-shadow(0 20px 40px rgba(6,24,90,0.35));
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  }
+  .photo.has-img img { object-fit: contain; object-position: center bottom; }
+
+  /* ================= SECTION UMUM ================= */
+  section { max-width: 1100px; margin: 0 auto; padding: 70px 20px 10px; scroll-margin-top: 76px; }
+  .title {
+    font-weight: 900; color: var(--blue); line-height: 1;
+    font-size: clamp(2.2rem, 6vw, 3.4rem); margin-bottom: 30px; letter-spacing: -1px;
+  }
+  .title small { font-size: 0.45em; color: var(--blue-dark); font-weight: 700; letter-spacing: 0; }
+
+  /* ================= TENTANG SAYA ================= */
+  .about { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: start; }
+  .hello { color: var(--muted); font-weight: 500; }
+  .about h2 { font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 900; color: var(--blue); line-height: 1; }
+  .about p { color: var(--muted); font-size: 1rem; }
+
+  /* ================= KARTU UMUM ================= */
+  .grid { display: grid; gap: 18px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card {
+    background: var(--blue-soft); border-radius: 20px; padding: 24px;
+  }
+  .card.solid { background: var(--blue); color: var(--white); }
+  .card h3 { font-size: 1.05rem; font-weight: 800; color: var(--blue-dark); line-height: 1.3; }
+  .card.solid h3 { color: var(--white); }
+  .card .meta { font-size: 0.82rem; font-weight: 600; color: var(--blue); margin: 4px 0 10px; }
+  .card.solid .meta { color: rgba(255,255,255,0.8); }
+  .card p, .card li { font-size: 0.9rem; }
+  .card ul { margin: 8px 0 0 18px; }
+  .card li { margin-bottom: 6px; }
+  .icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .link-btn {
+    display: inline-block; margin-top: 12px; text-decoration: none;
+    background: var(--blue); color: var(--white); font-size: 0.8rem; font-weight: 700;
+    padding: 8px 16px; border-radius: 999px;
+  }
+  .card.solid .link-btn { background: var(--white); color: var(--blue); }
+  .link-btn:hover { opacity: 0.85; }
+
+  /* ================= PENGALAMAN KERJA ================= */
+  .work {
+    background: var(--blue); color: var(--white); border-radius: 28px; padding: 32px;
+  }
+  .work-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .work h3 { font-size: 1.4rem; font-weight: 800; }
+  .pill { background: rgba(255,255,255,0.18); padding: 4px 14px; border-radius: 999px; font-size: 0.82rem; height: fit-content; }
+  .steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; align-items: center; }
+  .steps span {
+    background: var(--white); color: var(--blue); font-weight: 700;
+    font-size: 0.78rem; padding: 6px 12px; border-radius: 999px;
+  }
+  .steps i { font-style: normal; opacity: 0.7; }
+  .phase { background: rgba(255,255,255,0.1); border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; }
+  .phase b { display: block; margin-bottom: 4px; }
+  .phase p { font-size: 0.9rem; opacity: 0.92; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .kpi { background: var(--white); color: var(--blue-dark); border-radius: 14px; padding: 14px; text-align: center; }
+  .kpi b { display: block; font-size: 1.4rem; font-weight: 900; color: var(--blue); }
+  .kpi span { font-size: 0.75rem; font-weight: 600; }
+
+  /* ================= PROYEK ================= */
+  .project { background: var(--blue-soft); border-radius: 28px; padding: 32px; }
+  .project .tag { display: inline-block; background: var(--blue); color: var(--white); font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+  .project h3 { font-size: 1.3rem; font-weight: 800; color: var(--blue-dark); margin: 10px 0; }
+  .findings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+  .finding { background: var(--white); border-radius: 14px; padding: 14px 16px; font-size: 0.88rem; border-left: 4px solid var(--blue); }
+  .finding b { color: var(--blue); }
+
+  /* ================= KONTAK ================= */
+  .contact {
+    background: var(--blue); color: var(--white); border-radius: 28px;
+    padding: 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center;
+    margin-bottom: 50px;
+  }
+  .contact h2 { font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 900; line-height: 1; }
+  .contact p { opacity: 0.85; margin: 12px 0 20px; }
+  .contact-links { display: flex; flex-direction: column; gap: 10px; }
+  .contact-links a {
+    background: rgba(255,255,255,0.15); padding: 10px 16px; border-radius: 12px;
+    text-decoration: none; font-size: 0.9rem; width: fit-content;
+  }
+  .contact-links a:hover { background: var(--white); color: var(--blue); }
+  .thanks { font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 900; line-height: 0.9; text-align: right; }
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 0 20px 30px; }
+
+  /* ================= TAMPILAN HP ================= */
+  @media (max-width: 800px) {
+    .nav-links { display: none; }
+    .hero-inner, .about, .contact { grid-template-columns: 1fr; }
+    .g2, .g4, .findings { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .photo { max-width: 220px; }
+    .photo.has-img { max-width: 100%; margin-top: 24px; }
+    section { padding: 56px 16px 10px; }
+    .work, .project, .contact { padding: 24px 18px; }
+    .thanks { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVIGASI ================= -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">HARFIAN</div>
+    <div class="nav-links">
+      <a href="#pendidikan"><span class="id">Pendidikan</span><span class="en">Education</span></a>
+      <a href="#pengalaman"><span class="id">Pengalaman</span><span class="en">Experience</span></a>
+      <a href="#organisasi"><span class="id">Organisasi</span><span class="en">Organizations</span></a>
+      <a href="#proyek"><span class="id">Proyek</span><span class="en">Projects</span></a>
+      <a href="#kontak"><span class="id">Kontak</span><span class="en">Contact</span></a>
+    </div>
+    <button class="lang-btn" onclick="gantiBahasa()" id="langBtn">EN</button>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="year">2026</div>
+      <div class="big-word"><span>porto</span><span>folio</span></div>
+      <div class="hero-name">HARFIAN</div>
+      <div class="hero-role">
+        <span class="id">Lulusan Ekonomi Pembangunan</span>
+        <span class="en">Development Economics Graduate</span>
+      </div>
+      <div class="hero-contacts">
+        <a href="mailto:harfian.piang@gmail.com">✉️ harfian.piang@gmail.com</a>
+        <a href="https://wa.me/6285117527745" target="_blank">📱 +62 851-1752-7745</a>
+        <a href="https://www.linkedin.com/in/harfian" target="_blank">💼 LinkedIn</a>
+        <span>📍 Makassar</span>
+      </div>
+    </div>
+    <div class="photo has-img">
+      <img src="images/foto-harfian.webp" srcset="images/foto-harfian-1000.webp 1000w, images/foto-harfian.webp 1850w" sizes="(max-width: 1100px) 100vw, 1060px" alt="Foto Harfian sebagai pemateri, wisudawan Universitas Negeri Makassar, Business Manager Amartha, dan profesional" width="1850" height="939" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+</header>
+
+<!-- ================= TENTANG SAYA ================= -->
+<section id="tentang">
+  <div class="about">
+    <div>
+      <div class="hello"><span class="id">Halo, nama saya</span><span class="en">Hello, my name is</span></div>
+      <h2>Harfian</h2>
+    </div>
+    <div>
+      <p class="id">
+        Saya adalah lulusan Ekonomi Pembangunan dengan pengalaman kepemimpinan, baik sebagai Business Manager
+        di PT Amartha Mikro Fintek, tempat saya berkembang dari Management Trainee, maupun sebagai Kepala Deputi
+        Eksternal di GenBI Komisariat UNM. Saya juga menyelesaikan magang di Divisi Sistem Pembayaran Bank Indonesia,
+        berpengalaman mengolah dan menganalisis data, serta memiliki keterampilan desain grafis dan videografi.
+        Kini saya mencari peluang untuk menerapkan kemampuan tersebut.
+      </p>
+      <p class="en">
+        I am a Development Economics graduate with leadership experience as a Business Manager at PT Amartha Mikro Fintek,
+        where I progressed from Management Trainee, and as Head of External Deputy at GenBI Komisariat UNM.
+        I also completed an internship in Bank Indonesia's Payment System Division, have hands-on experience processing
+        and analyzing data, and bring graphic design and videography skills. I am now looking for opportunities
+        to put these capabilities to work.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PENDIDIKAN ================= -->
+<section id="pendidikan">
+  <h2 class="title">Education</h2>
+  <div class="grid g2">
+    <div class="card solid">
+      <div class="icon">🎓</div>
+      <h3>Universitas Negeri Makassar</h3>
+      <div class="meta">2020 – 2025</div>
+      <p><span class="id">S1 Ekonomi Pembangunan · IPK 3.54</span><span class="en">B.Econ, Development Economics · GPA 3.54</span></p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Intensive Bootcamp Microsoft Excel Basic to Advance</h3>
+      <div class="meta">MySkill · 2025</div>
+      <a class="link-btn" href="https://drive.google.com/file/d/1IPX7hOpgKNHtWRjGhBhZ2UWr_8tdgapW/view?usp=sharing" target="_blank">
+        <span class="id">Lihat Sertifikat →</span><span class="en">View Certificate →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KEAHLIAN ================= -->
+<section id="keahlian">
+  <h2 class="title"><span class="id">Keahlian</span><span class="en">Personal Skills</span></h2>
+  <div class="grid g4">
+    <div class="card">
+      <div class="icon">👥</div>
+      <h3>Team Leadership</h3>
+      <p class="id">Mampu mengelola dan memonitor tim untuk mencapai target operasional.</p>
+      <p class="en">Manages and monitors teams to hit operational targets.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📈</div>
+      <h3>Data Analysis</h3>
+      <p class="id">Mampu mengolah, menganalisis, dan memvisualisasikan data bisnis untuk menemukan tren.</p>
+      <p class="en">Processes, analyzes, and visualizes business data to uncover trends.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💬</div>
+      <h3>Communication</h3>
+      <p class="id">Mampu berkomunikasi dengan jelas bersama mitra dan tim lintas fungsi.</p>
+      <p class="en">Communicates clearly with partners and cross-functional teams.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>Graphic Design &amp; Video Editing</h3>
+      <p class="id">Mampu membuat konten visual dan menyunting video untuk kebutuhan komunikasi dan branding.</p>
+      <p class="en">Creates visual content and edits video to support communication and branding.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PENGALAMAN KERJA ================= -->
+<section id="pengalaman">
+  <h2 class="title">Work <small>Experience</small></h2>
+  <div class="work">
+    <div class="work-head">
+      <div>
+        <h3>Management Trainee → Business Manager</h3>
+        <div style="opacity:.85">PT Amartha Mikro Fintek</div>
+      </div>
+      <div class="pill">2025 – 2026</div>
+    </div>
+
+    <div class="steps">
+      <span>MT</span><i>→</i><span>OJT BP</span><i>→</i><span>Intern Funding (Celengan)</span><i>→</i><span>OJT BM</span>
+    </div>
+
+    <div class="phase">
+      <b>Management Trainee</b>
+      <p class="id">Menjalani pembekalan intensif tentang model bisnis dan lini produk Amartha.</p>
+      <p class="en">Completed intensive onboarding on Amartha's business model and product lines.</p>
+    </div>
+    <div class="phase">
+      <b>Intern — Celengan (Funding)</b>
+      <p class="id">Mengolah, menganalisis, dan memvisualisasikan data regional nasabah untuk mendukung strategi pertumbuhan produk Celengan.</p>
+      <p class="en">Processed, analyzed, and visualized regional customer data to support Celengan product growth strategy.</p>
+    </div>
+    <div class="phase">
+      <b>OJT Business Manager</b>
+      <p class="id">Memimpin 5 field officer dan mengelola performa portofolio cabang.</p>
+      <p class="en">Led 5 field officers and managed branch portfolio performance.</p>
+      <div class="kpis">
+        <div class="kpi"><b>&gt;90%</b><span class="id">Pencairan dari target</span><span class="en">Disbursement vs target</span></div>
+        <div class="kpi"><b>&lt;2%</b><span>Flow Rate</span></div>
+        <div class="kpi"><b>1.300+</b><span class="id">Nasabah aktif</span><span class="en">Active borrowers</span></div>
+        <div class="kpi"><b>90%+</b><span class="id">Partisipasi program BLL</span><span class="en">BLL program participation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAGANG ================= -->
+<section id="magang">
+  <h2 class="title">Intern <small>Experience</small></h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>KPw Bank Indonesia Sulawesi Selatan</h3>
+      <div class="meta"><span class="id">Mei – Juli 2023 · Divisi Sistem Pembayaran</span><span class="en">May – July 2023 · Payment System Division</span></div>
+      <ul class="id">
+        <li>Menyosialisasikan QRIS kepada masyarakat dan UMKM sekaligus mengumpulkan umpan balik pengguna untuk perbaikan implementasi.</li>
+        <li>Mendesain banner kegiatan dan konten feed Instagram untuk kampanye penggunaan QRIS.</li>
+        <li>Mengelola pengarsipan dokumen agar mudah diakses tim.</li>
+      </ul>
+      <ul class="en">
+        <li>Promoted QRIS to the public and MSMEs while gathering user feedback to improve implementation.</li>
+        <li>Designed event banners and Instagram feed content for the QRIS adoption campaign.</li>
+        <li>Managed document archiving so files were easy for the team to access.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>BAPPELITBANGDA Kab. Maros</h3>
+      <div class="meta"><span class="id">Sep – Des 2023</span><span class="en">Sep – Dec 2023</span></div>
+      <ul class="id">
+        <li>Mengumpulkan dan menganalisis data anggaran program stunting dari sejumlah desa di Kabupaten Maros untuk penyusunan laporan.</li>
+        <li>Menjadi notulen rapat, mendokumentasikan diskusi dan keputusan untuk mendukung tindak lanjut program.</li>
+        <li>Mendesain banner untuk berbagai kegiatan Bappelitbangda.</li>
+      </ul>
+      <ul class="en">
+        <li>Collected and analyzed stunting program budget data from villages across Maros Regency for reporting.</li>
+        <li>Took meeting minutes, documenting discussions and decisions to support program follow-up.</li>
+        <li>Designed banners for various Bappelitbangda events.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ORGANISASI ================= -->
+<section id="organisasi">
+  <h2 class="title"><span class="id">Organisasi</span><span class="en">Organizational</span> <small><span class="id">Pengalaman</span><span class="en">Experience</span></small></h2>
+  <div class="grid" style="grid-template-columns: repeat(3, 1fr);" id="orgGrid">
+    <div class="card solid">
+      <h3><span class="id">Kepala Deputi Eksternal</span><span class="en">Head of External Deputy</span></h3>
+      <div class="meta">GenBI Komisariat UNM</div>
+      <p class="id">Mengawasi kinerja 3 sub-divisi (Multimedia, Public Relations, PSDM) beranggotakan 6–8 orang per divisi, memastikan seluruh program eksternal terlaksana sesuai rencana strategis.</p>
+      <p class="en">Oversaw 3 sub-divisions (Multimedia, Public Relations, HR Development) of 6–8 members each, ensuring all external programs ran according to the strategic plan.</p>
+      <a class="link-btn" href="https://drive.google.com/file/d/1cvOMcy7_xqkV0-zHQxZ4goEMxMzvKwUy/view?usp=sharing" target="_blank">
+        <span class="id">Lihat Bukti →</span><span class="en">View Proof →</span>
+      </a>
+    </div>
+    <div class="card">
+      <h3><span class="id">Staf Bidang Komunikasi &amp; Propaganda</span><span class="en">Communications &amp; Media Staff</span></h3>
+      <div class="meta">HIMPOSEP FEB UNM</div>
+      <p class="id">Membuat dan mengedit konten media sosial serta mendokumentasikan program kerja seperti bakti sosial, kelas ekonomi, dan pelatihan mahasiswa.</p>
+      <p class="en">Created and edited social media content and documented programs such as community service, economics classes, and student training.</p>
+    </div>
+    <div class="card">
+      <h3><span class="id">Staf Bidang Humas</span><span class="en">Public Relations Staff</span></h3>
+      <div class="meta">HPPMI Maros Komisariat UNM</div>
+      <p class="id">Mengelola media sosial organisasi, menyosialisasikan perguruan tinggi negeri kepada siswa kelas XII di sekolah terpencil Kabupaten Maros, dan menjalankan bakti sosial di panti asuhan.</p>
+      <p class="en">Managed the organization's social media, introduced state universities to Grade 12 students in remote Maros schools, and ran community service at an orphanage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROYEK ================= -->
+<section id="proyek">
+  <h2 class="title"><span class="id">Proyek</span><span class="en">Projects</span></h2>
+  <div class="project">
+    <span class="tag">PT Amartha Mikro Fintek</span>
+    <h3><span class="id">Analisis Pertumbuhan Produk Celengan — Regional Sumatera 2</span><span class="en">Celengan Product Growth Analysis — Sumatera 2 Region</span></h3>
+    <p class="id">Menganalisis pertumbuhan produk Celengan di 8 wilayah (±241.239 mitra) periode Desember 2024 – November 2025, dengan fokus pada penurunan tajam setelah puncak performa Juli 2025.</p>
+    <p class="en">Analyzed Celengan product growth across 8 areas (±241,239 partners) from December 2024 to November 2025, focusing on the sharp decline after the July 2025 performance peak.</p>
+    <div class="findings">
+      <div class="finding"><b>📉 Riau 2</b> — <span class="id">penurunan terbesar</span><span class="en">steepest decline</span></div>
+      <div class="finding"><b>🏆 Sumatera Selatan 1</b> — <span class="id">tetap top performer</span><span class="en">remained top performer</span></div>
+      <div class="finding"><b>🔍 RF Poket &amp; Disbursement</b> — <span class="id">tidak berkorelasi kuat dengan growth Celengan di sebagian besar area</span><span class="en">not strongly correlated with Celengan growth in most areas</span></div>
+      <div class="finding"><b>⭐ Belitung</b> — <span class="id">diusulkan jadi benchmark karena tetap tumbuh melawan tren</span><span class="en">proposed as benchmark for growing against the trend</span></div>
+    </div>
+    <a class="link-btn" href="https://docs.google.com/presentation/d/16gDAy25-83xajgcLp0PdTMlhJMG-YjV7iARQDZUBVEM/edit?slide=id.g2606d83004b_1_11#slide=id.g2606d83004b_1_11" target="_blank" rel="noopener">
+      <span class="id">Lihat File Proyek →</span><span class="en">View Project File →</span>
+    </a>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card solid">
+      <div class="icon">🎨</div>
+      <h3><span class="id">Portofolio Desain Grafis</span><span class="en">Graphic Design Portfolio</span></h3>
+      <a class="link-btn" href="https://drive.google.com/drive/folders/1JSWL0p28KmL-2gq04g1buCq-FTlxLiOs" target="_blank" rel="noopener"><span class="id">Lihat Karya →</span><span class="en">View Work →</span></a>
+    </div>
+    <div class="card solid">
+      <div class="icon">🎬</div>
+      <h3><span class="id">Portofolio Video</span><span class="en">Video Portfolio</span></h3>
+      <a class="link-btn" href="https://drive.google.com/drive/folders/1FqodMFZNAYFCWrLtBVnqDXpe8KVcz5oH" target="_blank" rel="noopener"><span class="id">Lihat Karya →</span><span class="en">View Work →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PENGALAMAN LAIN ================= -->
+<section id="lainnya">
+  <h2 class="title">Another <small>Experience</small></h2>
+  <div class="grid g2">
+    <div class="card">
+      <div class="icon">🎤</div>
+      <h3><span class="id">Pemateri</span><span class="en">Speaker</span></h3>
+      <ul class="id">
+        <li><b>Pemateri Desain Grafis — HIMPOSEP FEB UNM:</b> membawakan materi desain grafis kepada anggota organisasi.</li>
+        <li><b>Pemateri Desain Grafis — GenBI Komisariat UNM:</b> membawakan materi desain grafis kepada siswa SMA dalam salah satu program kerja GenBI UNM.</li>
+      </ul>
+      <ul class="en">
+        <li><b>Graphic Design Speaker — HIMPOSEP FEB UNM:</b> delivered graphic design sessions to organization members.</li>
+        <li><b>Graphic Design Speaker — GenBI Komisariat UNM:</b> taught graphic design to high school students in a GenBI UNM program.</li>
+      </ul>
+      <a class="link-btn" href="https://drive.google.com/file/d/1cvOMcy7_xqkV0-zHQxZ4goEMxMzvKwUy/view?usp=sharing" target="_blank" rel="noopener">
+        <span class="id">Lihat Bukti →</span><span class="en">View Proof →</span>
+      </a>
+    </div>
+    <div class="card">
+      <div class="icon">🏆</div>
+      <h3><span class="id">Perlombaan</span><span class="en">Competitions</span></h3>
+      <ul class="id">
+        <li><b>Juara 2</b> — Lomba Video Reels Education, GenBI Bali (2022)</li>
+        <li><b>Juara 3</b> — Lomba Video Reels Education, Bank Indonesia Sulsel (2024)</li>
+        <li><b>Peserta</b> — Lomba QRIS Jelajah Indonesia, tingkat regional Sulsel</li>
+      </ul>
+      <ul class="en">
+        <li><b>2nd Place</b> — Education Reels Video Competition, GenBI Bali (2022)</li>
+        <li><b>3rd Place</b> — Education Reels Video Competition, Bank Indonesia South Sulawesi (2024)</li>
+        <li><b>Participant</b> — QRIS Jelajah Indonesia Competition, South Sulawesi regional level</li>
+      </ul>
+      <a class="link-btn" href="https://drive.google.com/drive/folders/1oI0AOgnBBMB9Yfrwgfk10laLmmauLbFL?usp=sharing" target="_blank" rel="noopener">
+        <span class="id">Lihat Bukti →</span><span class="en">View Proof →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KONTAK ================= -->
+<section id="kontak">
+  <div class="contact">
+    <div>
+      <h2>Contact Me</h2>
+      <p class="id">Silakan hubungi saya untuk kolaborasi atau peluang kerja. Saya senang terhubung dan berdiskusi tentang ide-ide baru.</p>
+      <p class="en">Feel free to contact me for collaborations or creative opportunities. I would be happy to connect and discuss new ideas.</p>
+      <div class="contact-links">
+        <a href="mailto:harfian.piang@gmail.com">✉️ harfian.piang@gmail.com</a>
+        <a href="https://wa.me/6285117527745" target="_blank">📱 +62 851-1752-7745</a>
+        <a href="https://www.linkedin.com/in/harfian" target="_blank">💼 linkedin.com/in/harfian</a>
+      </div>
+    </div>
+    <div class="thanks">Thank<br>You!</div>
+  </div>
+</section>
+
+<footer>© 2026 Harfian</footer>
+
+<!-- ================= JAVASCRIPT =================
+     Fungsi ini jalan saat tombol bahasa diklik -->
+<script>
+  function gantiBahasa() {
+    document.body.classList.toggle('lang-en');
+    const isEnglish = document.body.classList.contains('lang-en');
+    document.getElementById('langBtn').textContent = isEnglish ? 'ID' : 'EN';
+    document.documentElement.lang = isEnglish ? 'en' : 'id';
+  }
+
+  // Grid organisasi jadi 1 kolom di layar HP
+  function aturGridOrganisasi() {
+    document.getElementById('orgGrid').style.gridTemplateColumns =
+      window.innerWidth <= 800 ? '1fr' : 'repeat(3, 1fr)';
+  }
+  window.addEventListener('resize', aturGridOrganisasi);
+  aturGridOrganisasi();
+</script>
+
+
+
+</body></html>
+<script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b0d02d8a7db866b8ad09ec3" data-netlify-site-id="b8bfe0d6-ef33-4034-9870-4788414247a1" data-agent-runner-id="6b0d016d8cf49a365021d9f1"></script>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="b8bfe0d6-ef33-4034-9870-4788414247a1" data-app-host="app.netlify.com" data-account-tier="free"></script>
