@@ -539,13 +539,34 @@
     const audio = document.getElementById("bg-music");
     if (!audio) return;
 
-    function tryPlay() {
-      audio.play().catch(function () {});
+    let started = false;
+    const events = ["pointerdown", "touchstart", "click", "scroll", "wheel"];
+
+    function cleanup() {
+      events.forEach(function (ev) {
+        window.removeEventListener(ev, startAudio, true);
+        document.removeEventListener(ev, startAudio, true);
+      });
     }
 
-    window.addEventListener("load", tryPlay);
-    document.addEventListener("click", tryPlay, { once: true });
-    document.addEventListener("touchstart", tryPlay, { once: true });
+    function startAudio() {
+      if (started || !audio.paused) {
+        started = true;
+        cleanup();
+        return;
+      }
+
+      audio.play().then(function () {
+        started = true;
+        cleanup();
+      }).catch(function () {});
+    }
+
+    window.addEventListener("load", startAudio);
+    events.forEach(function (ev) {
+      window.addEventListener(ev, startAudio, { passive: true, capture: true });
+      document.addEventListener(ev, startAudio, { passive: true, capture: true });
+    });
   })();
 </script>
 <footer>© 2026 Harfian</footer>
