@@ -569,43 +569,66 @@
     });
   })();
 </script>
-     <!-- Letakkan tombol ini di bagian hero, misalnya dekat sapaan / kontak -->
-<button id="music-trigger" type="button" style="
-  display: inline-flex;
+    <!-- LAYAR SAPAAN PEMBUKA (WELCOME LAYER) -->
+<div id="welcome-layer" style="
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.16);
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #0d2c8f 0%, #1d4fd8 100%);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  padding: 8px 16px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 12px;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
 ">
-  <span>👋 Sapa &amp; Mulai</span>
-</button>
+  <p style="font-size: 0.95rem; letter-spacing: 1px; opacity: 0.85; margin-bottom: 10px;">
+    PORTOFOLIO PRIBADI
+  </p>
+  <h2 style="font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 900; line-height: 1.15; margin: 0 0 12px;">
+    Halo, Selamat Datang
+  </h2>
+  <p style="max-width: 460px; font-size: 1rem; line-height: 1.6; opacity: 0.92; margin: 0 0 28px;">
+    Saya Harfian. Klik tombol di bawah untuk membuka halaman portofolio dan memutar musik latar.
+  </p>
+  <button id="enter-portfolio-btn" type="button" style="
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    color: #1d4fd8;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  ">
+    <span>👋 Masuk ke Portofolio</span>
+  </button>
+</div>
 
-<p id="greeting-note" style="display:none; margin-top:8px; font-size:0.88rem; opacity:0.9;">
-  Halo! Selamat datang di portofolio saya — silakan jelajahi karya dan pengalaman saya.
-</p>
-
-<!-- Letakkan skrip ini sebelum <footer> -->
 <script>
   (function () {
+    const layer = document.getElementById("welcome-layer");
+    const enterBtn = document.getElementById("enter-portfolio-btn");
     const audio = document.getElementById("bg-music");
-    const trigger = document.getElementById("music-trigger");
-    const note = document.getElementById("greeting-note");
-    if (!trigger) return;
+    if (!layer || !enterBtn) return;
 
-    trigger.addEventListener("click", function () {
-      if (note) {
-        note.style.display = "block";
-      }
-      if (audio && audio.paused) {
+    enterBtn.addEventListener("click", function () {
+      if (audio) {
         audio.play().catch(function () {});
       }
+
+      layer.style.opacity = "0";
+      layer.style.visibility = "hidden";
+
+      setTimeout(function () {
+        layer.style.display = "none";
+      }, 420);
     });
   })();
 </script>
